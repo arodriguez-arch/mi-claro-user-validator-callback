@@ -29,7 +29,8 @@
   },
   "files": [
     "dist/",
-    "loader/"
+    "loader/",
+    "readme.npm.md"
   ],
   "scripts": {
     "build": "stencil build",

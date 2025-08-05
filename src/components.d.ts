@@ -5,57 +5,63 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { ValidationOptions } from "./types";
+export { ValidationOptions } from "./types";
 export namespace Components {
-    interface MyComponent {
+    interface MiClaroUserValidationCallback {
+        "callbackUrl": string;
         /**
-          * The first name
+          * @default {     environment: 'production',     useMockApi: false   }
          */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
+        "options": ValidationOptions;
     }
 }
+export interface MiClaroUserValidationCallbackCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLMiClaroUserValidationCallbackElement;
+}
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLMiClaroUserValidationCallbackElementEventMap {
+        "validationComplete": { success: boolean; token?: string };
+        "validationError": { error: string };
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    interface HTMLMiClaroUserValidationCallbackElement extends Components.MiClaroUserValidationCallback, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLMiClaroUserValidationCallbackElementEventMap>(type: K, listener: (this: HTMLMiClaroUserValidationCallbackElement, ev: MiClaroUserValidationCallbackCustomEvent<HTMLMiClaroUserValidationCallbackElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLMiClaroUserValidationCallbackElementEventMap>(type: K, listener: (this: HTMLMiClaroUserValidationCallbackElement, ev: MiClaroUserValidationCallbackCustomEvent<HTMLMiClaroUserValidationCallbackElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLMiClaroUserValidationCallbackElement: {
+        prototype: HTMLMiClaroUserValidationCallbackElement;
+        new (): HTMLMiClaroUserValidationCallbackElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "mi-claro-user-validation-callback": HTMLMiClaroUserValidationCallbackElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
+    interface MiClaroUserValidationCallback {
+        "callbackUrl"?: string;
+        "onValidationComplete"?: (event: MiClaroUserValidationCallbackCustomEvent<{ success: boolean; token?: string }>) => void;
+        "onValidationError"?: (event: MiClaroUserValidationCallbackCustomEvent<{ error: string }>) => void;
         /**
-          * The first name
+          * @default {     environment: 'production',     useMockApi: false   }
          */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
+        "options"?: ValidationOptions;
     }
     interface IntrinsicElements {
-        "my-component": MyComponent;
+        "mi-claro-user-validation-callback": MiClaroUserValidationCallback;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "mi-claro-user-validation-callback": LocalJSX.MiClaroUserValidationCallback & JSXBase.HTMLAttributes<HTMLMiClaroUserValidationCallbackElement>;
         }
     }
 }
