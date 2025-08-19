@@ -1,5 +1,5 @@
 import { Component, Prop, State, h, Event, EventEmitter } from '@stencil/core';
-import { ValidationOptions, OtpValidationResponse, OtpCodeValidationResponse } from '../../types';
+import { OtpValidationResponse, OtpCodeValidationResponse } from '../../types';
 import { getEnvironmentConfig } from '../../config/environments';
 import { MockService } from '../../services/mockService';
 
@@ -10,12 +10,12 @@ import { MockService } from '../../services/mockService';
 })
 export class MiClaroUserValidationCallback {
   @Prop() callbackUrl: string;
-  @Prop() options: ValidationOptions = {
-    environment: 'production',
-    useMockApi: false
-  };
+  @Prop() environment?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3' = 'production';
+  @Prop() useMockApi: boolean = false;
 
+  @State() callbackUrlAfterInitialInteraction: string = '';
   @State() phoneNumber: string = '';
+  @State() mockDelay: number = 2000;
   @State() isLoading: boolean = false;
   @State() showOtpModal: boolean = false;
   @State() otpValues: string[] = ['', '', '', '', '', ''];
@@ -30,7 +30,6 @@ export class MiClaroUserValidationCallback {
   @Event() validationComplete: EventEmitter<{ success: boolean; token?: string }>;
   @Event() validationError: EventEmitter<{ error: string }>;
 
-  private phoneInputRef?: HTMLInputElement;
   private otpInputRefs: HTMLInputElement[] = [];
 
   private extractTokenFromUrl = (url: string): string | null => {
@@ -67,15 +66,15 @@ export class MiClaroUserValidationCallback {
     try {
       let data: OtpValidationResponse;
 
-      if (this.options.useMockApi) {
+      if (this.useMockApi) {
         // Use mock service
-        const delay = this.options.mockDelay || 2000;
+        const delay = this.mockDelay || 2000;
         data = await MockService.mockGetValidationCode(this.phoneNumber, this.callbackUrl, delay);
         console.log('Mock API Response:', data);
       } else {
         // Use real API
-        const config = getEnvironmentConfig(this.options.environment);
-        const response = await fetch(`${config.baseUrl}/api/auth/GetValidationCodCallback`, {
+        const config = getEnvironmentConfig(this.environment);
+        const response = await fetch(`${config.baseUrl}/api/auth/GetValidationCodeCallback`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -93,6 +92,7 @@ export class MiClaroUserValidationCallback {
 
         data = await response.json();
         console.log('Real API Response:', data);
+        this.callbackUrlAfterInitialInteraction = data.url;
       }
 
       // Check if the API returned an error
@@ -172,26 +172,26 @@ export class MiClaroUserValidationCallback {
     try {
       let data: OtpCodeValidationResponse;
 
-      if (this.options.useMockApi) {
+      if (this.useMockApi) {
         // Use mock service
-        const delay = this.options.mockDelay || 2000;
+        const delay = this.mockDelay || 2000;
         data = await MockService.mockValidateOtpCode(this.phoneNumber, this.callbackUrl, otpCode, delay);
 
         window.open(data.urlCallback, '_blank');
         console.log('Mock OTP Validation Response:', data);
       } else {
         // Use real API
-        const config = getEnvironmentConfig(this.options.environment);
+        const config = getEnvironmentConfig(this.environment);
         const response = await fetch(`${config.baseUrl}/api/auth/validateCodeCallBack`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            urlCallback: this.callbackUrl,
+            urlCallback: this.callbackUrlAfterInitialInteraction,
             Subscriber: this.phoneNumber,
             code: otpCode
-          })
+          }),
         });
 
         if (!response.ok) {
@@ -201,8 +201,14 @@ export class MiClaroUserValidationCallback {
 
         data = await response.json();
         console.log('Real OTP Validation Response:', data);
-        window.open(data.urlCallback, '_blank');
-      }
+        const newUrlBase = new URL(data.urlCallback).searchParams.get('callbackUrl');
+        // const token = this.extractTokenFromUrl(data.urlCallback);
+        const token = data.urlCallback?.split('?token=')[1] || null;
+        if (!newUrlBase || !token) {
+          throw new Error('Callback URL o token no encontrados en la respuesta');
+        }
+        const newUrl = `${newUrlBase}?token=${token}`;
+        window.open(newUrl, '_blank'); }
 
       // Check if the API returned an error
       if (data.hasError) {
@@ -242,14 +248,14 @@ export class MiClaroUserValidationCallback {
     try {
       let data: OtpValidationResponse;
 
-      if (this.options.useMockApi) {
+      if (this.useMockApi) {
         // Use mock service
-        const delay = this.options.mockDelay || 2000;
+        const delay = this.mockDelay || 2000;
         data = await MockService.mockGetValidationCode(this.phoneNumber, this.callbackUrl, delay);
         console.log('Mock Resend API Response:', data);
       } else {
         // Use real API
-        const config = getEnvironmentConfig(this.options.environment);
+        const config = getEnvironmentConfig(this.environment);
         const response = await fetch(`${config.baseUrl}/api/Otp/GetValidationCodeCallBack`, {
           method: 'POST',
           headers: {
@@ -310,7 +316,6 @@ export class MiClaroUserValidationCallback {
             <div class="form-group">
               <label class="input-label">* Ingresa tu número de teléfono:</label>
               <input
-                ref={el => this.phoneInputRef = el}
                 type="text"
                 class="phone-input"
                 placeholder="Número móvil"

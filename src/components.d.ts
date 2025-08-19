@@ -5,15 +5,17 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { ValidationOptions } from "./types";
-export { ValidationOptions } from "./types";
 export namespace Components {
     interface MiClaroUserValidationCallback {
         "callbackUrl": string;
         /**
-          * @default {     environment: 'production',     useMockApi: false   }
+          * @default 'production'
          */
-        "options": ValidationOptions;
+        "environment"?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3';
+        /**
+          * @default false
+         */
+        "useMockApi": boolean;
     }
 }
 export interface MiClaroUserValidationCallbackCustomEvent<T> extends CustomEvent<T> {
@@ -46,12 +48,16 @@ declare global {
 declare namespace LocalJSX {
     interface MiClaroUserValidationCallback {
         "callbackUrl"?: string;
+        /**
+          * @default 'production'
+         */
+        "environment"?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3';
         "onValidationComplete"?: (event: MiClaroUserValidationCallbackCustomEvent<{ success: boolean; token?: string }>) => void;
         "onValidationError"?: (event: MiClaroUserValidationCallbackCustomEvent<{ error: string }>) => void;
         /**
-          * @default {     environment: 'production',     useMockApi: false   }
+          * @default false
          */
-        "options"?: ValidationOptions;
+        "useMockApi"?: boolean;
     }
     interface IntrinsicElements {
         "mi-claro-user-validation-callback": MiClaroUserValidationCallback;

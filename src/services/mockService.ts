@@ -1,9 +1,9 @@
 import { OtpValidationResponse, OtpCodeValidationResponse } from '../types';
 
 export class MockService {
-  
+
   static async mockGetValidationCode(subscriber: string, urlCallback: string, delay: number = 2000): Promise<OtpValidationResponse> {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       setTimeout(() => {
         // Simulate occasional errors (10% chance)
         if (Math.random() < 0.1) {
@@ -36,7 +36,8 @@ export class MockService {
   }
 
   static async mockValidateOtpCode(subscriber: string, urlCallback: string, code: string, delay: number = 2000): Promise<OtpCodeValidationResponse> {
-    return new Promise((resolve, reject) => {
+    console.log('MockService.mockValidateOtpCode called with:', { subscriber, urlCallback, code });
+    return new Promise((resolve) => {
       setTimeout(() => {
         // Simulate wrong code (if code is "000000")
         if (code === "000000") {
@@ -68,7 +69,7 @@ export class MockService {
 
         // Success response with mock JWT token
         const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Im1vY2tAbW9jay5jb20iLCJlbWFpbCI6Im1vY2tAbW9jay5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9tb2JpbGVwaG9uZSI6IiIgKyBzdWJzY3JpYmVyICsgIiIsImF1dGhtZXRob2QiOiJSZWdpc3RlciIsIm5hbWVpZCI6IjEyMzQ1NjciLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9zaWQiOiIyMDQ3IiwiYWN0b3J0IjoiIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvYXV0aGVudGljYXRpb24iOiIiLCJuYmYiOjE2ODczNjExMDEsImV4cCI6MTY4NzM2MjkwMSwiaWF0IjoxNjg3MzYxMTAxLCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjYwMzUiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjYwMzUifQ.mockSignature123";
-        
+
         resolve({
           urlCallback: `${urlCallback}${urlCallback.includes('?') ? '&' : '?'}token=${mockToken}`,
           hasError: false,

@@ -5,10 +5,11 @@
  * constants or data structure that accompany your components.
  *
  * DO NOT use this file to export your components. Instead, use the recommended approaches
- * to consume components of this package as outlined in the `README.md`.
+ * to consume components of this package as outlined in the `README.GH.md`.
  */
-
-export type * from './components.d.ts';
 
 // Export types
 export type * from './types';
+
+// Export component types for Angular wrapper
+export type * from './components.d';

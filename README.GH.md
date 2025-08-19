@@ -13,7 +13,7 @@ This web component provides Mi Claro user validation functionality with phone nu
 ### Project Structure
 
 ```
-mi-claro-user-validator-callback/
+intellisoft-mi-claro-user-validator-callback/
 ├── src/
 │   ├── components/
 │   │   └── mi-claro-user-validation-callback/
@@ -196,7 +196,7 @@ const options = {
 ### Real API Mode
 ```typescript
 const config = getEnvironmentConfig(this.options.environment);
-const response = await fetch(`${config.baseUrl}/api/auth/GetValidationCodCallback`, {
+const response = await fetch(`${config.baseUrl}/api/auth/GetValidationCodeCallback`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({

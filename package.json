@@ -1,6 +1,6 @@
 {
-  "name": "mi-claro-user-validator-callback",
-  "version": "0.0.1",
+  "name": "intellisoftpr-mi-claro-user-validator-callback",
+  "version": "0.0.11",
   "description": "Stencil Component Starter",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
@@ -13,9 +13,9 @@
       "import": "./dist/mi-claro-user-validator-callback/mi-claro-user-validator-callback.esm.js",
       "require": "./dist/mi-claro-user-validator-callback/mi-claro-user-validator-callback.cjs.js"
     },
-    "./my-component": {
-      "import": "./dist/components/my-component.js",
-      "types": "./dist/components/my-component.d.ts"
+    "./mi-claro-user-validation-callback": {
+      "import": "./dist/components/mi-claro-user-validation-callback.js",
+      "types": "./dist/components/mi-claro-user-validation-callback.d.ts"
     },
     "./loader": {
       "import": "./loader/index.js",
@@ -29,8 +29,7 @@
   },
   "files": [
     "dist/",
-    "loader/",
-    "readme.npm.md"
+    "loader/"
   ],
   "scripts": {
     "build": "stencil build",
@@ -40,6 +39,7 @@
     "generate": "stencil generate"
   },
   "devDependencies": {
+    "@stencil/angular-output-target": "^1.1.1",
     "@stencil/core": "^4.27.1",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.13.5",

@@ -17,7 +17,7 @@ A web component for Mi Claro user validation with phone number verification and 
 ## Installation
 
 ```bash
-npm install mi-claro-user-validator-callback
+npm install intellisoft-mi-claro-user-validator-callback
 ```
 
 ## Quick Start
@@ -28,7 +28,7 @@ npm install mi-claro-user-validator-callback
 <!DOCTYPE html>
 <html>
 <head>
-  <script type="module" src="https://unpkg.com/mi-claro-user-validator-callback/dist/mi-claro-user-validator-callback/mi-claro-user-validator-callback.esm.js"></script>
+  <script type="module" src="https://unpkg.com/intellisoft-mi-claro-user-validator-callback/dist/mi-claro-user-validator-callback/mi-claro-user-validator-callback.esm.js"></script>
 </head>
 <body>
   <mi-claro-user-validation-callback

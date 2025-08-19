@@ -1,5 +1,5 @@
 export interface ValidationOptions {
-  environment: 'production' | 'uat' | 'dss' | 'dev';
+  environment: 'production' | 'uat' | 'dss' | 'dev' | 'uat3';
   useMockApi?: boolean;
   mockDelay?: number; // in milliseconds, default 2000
 }
