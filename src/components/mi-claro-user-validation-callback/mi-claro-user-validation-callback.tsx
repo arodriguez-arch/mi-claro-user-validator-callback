@@ -92,7 +92,20 @@ export class MiClaroUserValidationCallback {
 
         data = await response.json();
         console.log('Real API Response:', data);
-        this.callbackUrlAfterInitialInteraction = data.url;
+        const urlObj = new URL(data.url);
+        const callbackUrl = urlObj.searchParams.get('callbackUrl');
+
+        if (callbackUrl) {
+          // Crear nueva URL sin parámetros
+          const cleanCallbackUrl = new URL(callbackUrl);
+          cleanCallbackUrl.search = ''; // Remueve todos los parámetros de consulta
+
+          // Reconstruir la URL completa con el callback limpio
+          urlObj.searchParams.set('callbackUrl', cleanCallbackUrl.toString());
+          this.callbackUrlAfterInitialInteraction = urlObj.toString();
+        } else {
+          this.callbackUrlAfterInitialInteraction = data.url;
+        }
       }
 
       // Check if the API returned an error
