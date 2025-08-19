@@ -93,33 +93,19 @@ export class MiClaroUserValidationCallback {
         data = await response.json();
         console.log('Real API Response:', data);
         const urlObj = new URL(data.url);
+        console.log('urlObj:', urlObj);
         const callbackUrl = urlObj.searchParams.get('callbackUrl');
+        console.log('callbackUrl:', callbackUrl);
 
         if (callbackUrl) {
           // Limpiar la URL del callback removiendo parámetros
           const cleanCallbackUrl = callbackUrl.split('?')[0];
-          console.log('Clean Callback URL:', cleanCallbackUrl);
 
-          // Reconstruir la URL manualmente para evitar encoding automático
-          const baseUrl = `${urlObj.origin}${urlObj.pathname}`;
-          console.log('Base URL:', baseUrl);
-          const otherParams = new URLSearchParams();
-          console.log('Other Params:', otherParams);
-
-          // Copiar otros parámetros si existen
-          urlObj.searchParams.forEach((value, key) => {
-            if (key !== 'callbackUrl') {
-              otherParams.set(key, value);
-            }
-          });
-
-          console.log('urlObj:', urlObj);
-
-          // Construir URL final manualmente
-          const params = otherParams.toString();
-          const separator = params ? '&' : '';
-          this.callbackUrlAfterInitialInteraction = `${baseUrl}?callbackUrl=${cleanCallbackUrl}${separator}${params}`;
-          console.log('callbackUrlAfterInitialInteraction', callbackUrlAfterInitialInteraction)
+          // Reemplazar directamente en la URL original
+          this.callbackUrlAfterInitialInteraction = data.url.replace(
+            /callbackUrl=[^&]*/,
+            `callbackUrl=${cleanCallbackUrl}`
+          );
         } else {
           this.callbackUrlAfterInitialInteraction = data.url;
         }
