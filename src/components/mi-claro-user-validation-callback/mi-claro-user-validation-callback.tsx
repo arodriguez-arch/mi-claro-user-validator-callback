@@ -217,14 +217,14 @@ export class MiClaroUserValidationCallback {
 
         data = await response.json();
         console.log('Real OTP Validation Response:', data);
-        const newUrlBase = new URL(data.urlCallback).searchParams.get('callbackUrl');
-        // const token = this.extractTokenFromUrl(data.urlCallback);
-        const token = data.urlCallback?.split('?token=')[1] || null;
-        if (!newUrlBase || !token) {
-          throw new Error('Callback URL o token no encontrados en la respuesta');
+        const urlObj = new URL(data.urlCallback);
+        const callbackUrl = urlObj.searchParams.get('callbackUrl');
+
+        if (!callbackUrl) {
+          throw new Error('Callback URL no encontrada en la respuesta');
         }
-        const newUrl = `${newUrlBase}?token=${token}`;
-        window.open(newUrl, '_blank'); }
+
+        window.open(callbackUrl, '_blank');
 
       // Check if the API returned an error
       if (data.hasError) {
