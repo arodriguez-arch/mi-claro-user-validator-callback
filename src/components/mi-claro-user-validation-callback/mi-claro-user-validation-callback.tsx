@@ -224,7 +224,21 @@ export class MiClaroUserValidationCallback {
           throw new Error('Callback URL no encontrada en la respuesta');
         }
 
-        window.open(callbackUrl, '_blank');
+        // Extraer subscriber y account de la URL principal
+        const subscriber = urlObj.searchParams.get('subscriber');
+        const account = urlObj.searchParams.get('account');
+
+        // Construir la URL final con todos los parámetros
+        const finalCallbackUrl = new URL(callbackUrl);
+        if (subscriber) {
+          finalCallbackUrl.searchParams.set('subscriber', subscriber);
+        }
+        if (account) {
+          finalCallbackUrl.searchParams.set('account', account);
+        }
+
+        window.open(finalCallbackUrl.toString(), '_blank');
+      }
 
       // Check if the API returned an error
       if (data.hasError) {
