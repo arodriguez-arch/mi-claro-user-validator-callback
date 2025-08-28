@@ -16,11 +16,11 @@ This component provides a user validation flow for Mi Claro services, including 
 
 ## Properties
 
-| Property      | Attribute      | Description | Type                                                | Default        |
-| ------------- | -------------- | ----------- | --------------------------------------------------- | -------------- |
-| `callbackUrl` | `callback-url` |             | `string`                                            | `undefined`    |
-| `environment` | `environment`  |             | `"dev" \| "dss" \| "production" \| "uat" \| "uat3"` | `'production'` |
-| `useMockApi`  | `use-mock-api` |             | `boolean`                                           | `false`        |
+| Property      | Attribute      | Description | Type                                                          | Default        |
+| ------------- | -------------- | ----------- | ------------------------------------------------------------- | -------------- |
+| `callbackUrl` | `callback-url` |             | `string`                                                      | `undefined`    |
+| `environment` | `environment`  |             | `"dev" \| "dev9" \| "dss" \| "production" \| "uat" \| "uat3"` | `'production'` |
+| `useMockApi`  | `use-mock-api` |             | `boolean`                                                     | `false`        |
 
 
 ## Events
