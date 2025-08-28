@@ -15,6 +15,9 @@ export const ENVIRONMENT_CONFIGS: Record<string, EnvironmentConfig> = {
   dss: {
     baseUrl: 'https://dssmiclaro.claropr.com'
   },
+  dev9: {
+    baseUrl: 'https://dev-miclaro9.claropr.com'
+  },
   dev: {
     // baseUrl: 'http://localhost:49754'
     // baseUrl: 'https://localhost:49753'

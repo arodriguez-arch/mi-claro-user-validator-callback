@@ -10,7 +10,7 @@ import { MockService } from '../../services/mockService';
 })
 export class MiClaroUserValidationCallback {
   @Prop() callbackUrl: string;
-  @Prop() environment?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3' = 'production';
+  @Prop() environment?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3' | 'dev9' = 'production';
   @Prop() useMockApi: boolean = false;
 
   @State() callbackUrlAfterInitialInteraction: string = '';
