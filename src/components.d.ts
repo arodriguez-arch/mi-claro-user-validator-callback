@@ -11,7 +11,7 @@ export namespace Components {
         /**
           * @default 'production'
          */
-        "environment"?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3';
+        "environment"?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3' | 'dev9';
         /**
           * @default false
          */
@@ -51,7 +51,7 @@ declare namespace LocalJSX {
         /**
           * @default 'production'
          */
-        "environment"?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3';
+        "environment"?: 'production' | 'uat' | 'dss' | 'dev' | 'uat3' | 'dev9';
         "onValidationComplete"?: (event: MiClaroUserValidationCallbackCustomEvent<{ success: boolean; token?: string }>) => void;
         "onValidationError"?: (event: MiClaroUserValidationCallbackCustomEvent<{ error: string }>) => void;
         /**
