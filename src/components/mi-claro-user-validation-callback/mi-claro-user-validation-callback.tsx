@@ -88,11 +88,19 @@ export class MiClaroUserValidationCallback {
         });
 
         if (!response.ok) {
+          console.log('RESPONSE NOT OK', response);
           const errorText = await response.text();
           throw new Error(`Error ${response.status}: ${errorText || 'Failed to send validation code'}`);
         }
 
         data = await response.json();
+
+        // Check if the API returned an error
+        if (data.hasError) {
+          console.log('DATA HAS ERROR', data);
+          throw new Error(data.errorDisplay || data.errorDesc || 'Error sending validation code');
+        }
+
         console.log('Real API Response:', data);
         const urlObj = new URL(data.url);
         console.log('urlObj:', urlObj);
@@ -113,17 +121,13 @@ export class MiClaroUserValidationCallback {
         }
       }
 
-      // Check if the API returned an error
-      if (data.hasError) {
-        throw new Error(data.errorDisplay || data.errorDesc || 'Error sending validation code');
-      }
-
       // Success - show success message and OTP modal
       this.successMessage = data.errorDisplay || 'Su código de seguridad fue enviado vía mensaje de texto';
       this.phoneLastDigits = this.phoneNumber.slice(-4);
       this.showOtpModal = true;
 
     } catch (error) {
+      console.log('CATCH ERROR', error);
       console.error('Error validating phone:', error);
       this.errorMessage = error instanceof Error ? error.message : 'Error validating phone number';
       this.validationError.emit({
@@ -213,11 +217,20 @@ export class MiClaroUserValidationCallback {
         });
 
         if (!response.ok) {
+          console.log('OTP RESPONSE NOT OK', response);
           const errorText = await response.text();
           throw new Error(`Error ${response.status}: ${errorText || 'Failed to validate OTP code'}`);
         }
 
         data = await response.json();
+
+        // Check if the API returned an error
+        if (data.hasError) {
+          console.log('OTP DATA HAS ERROR', data);
+          this.errorModalMessage = data.errorDisplay || data.errorDesc || 'Error validating OTP code';
+          this.showErrorModal = true;
+          return;
+        }
         console.log('Real OTP Validation Response:', data);
         const urlObj = new URL(data.urlCallback);
         const callbackUrl = urlObj.searchParams.get('callbackUrl');
@@ -242,13 +255,6 @@ export class MiClaroUserValidationCallback {
         window.open(finalCallbackUrl.toString(), '_self');
       }
 
-      // Check if the API returned an error
-      if (data.hasError) {
-        this.errorModalMessage = data.errorDisplay || data.errorDesc || 'Error validating OTP code';
-        this.showErrorModal = true;
-        return;
-      }
-
       // Success - extract token from urlCallback and emit success
       const token = this.extractTokenFromUrl(data.urlCallback);
       this.showOtpModal = false;
@@ -267,6 +273,7 @@ export class MiClaroUserValidationCallback {
       });
 
     } catch (error) {
+      console.log('CATCH OTP ERROR', error);
       console.error('Error validating OTP:', error);
       this.errorModalMessage = error instanceof Error ? error.message : 'Error validating OTP code';
       this.showErrorModal = true;
@@ -318,17 +325,20 @@ export class MiClaroUserValidationCallback {
         });
 
         if (!response.ok) {
+          console.log('RESEND RESPONSE NOT OK', response);
           const errorText = await response.text();
           throw new Error(`Error ${response.status}: ${errorText || 'Failed to resend validation code'}`);
         }
 
         data = await response.json();
-        console.log('Real Resend API Response:', data);
-      }
 
-      // Check if the API returned an error
-      if (data.hasError) {
-        throw new Error(data.errorDisplay || data.errorDesc || 'Error resending validation code');
+        // Check if the API returned an error
+        if (data.hasError) {
+          console.log('RESEND DATA HAS ERROR', data);
+          throw new Error(data.errorDisplay || data.errorDesc || 'Error resending validation code');
+        }
+
+        console.log('Real Resend API Response:', data);
       }
 
       // Clear OTP inputs on successful resend
@@ -343,6 +353,7 @@ export class MiClaroUserValidationCallback {
       }
 
     } catch (error) {
+      console.log('CATCH OTP ERROR', error);
       console.error('Error resending code:', error);
       this.validationError.emit({
         error: error instanceof Error ? error.message : 'Error resending validation code'
