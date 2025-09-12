@@ -45,6 +45,8 @@ export class MiClaroUserValidationCallback {
   private handleCloseErrorModal = () => {
     this.showErrorModal = false;
     this.errorModalMessage = '';
+    this.isValidatingOtp = false;
+    this.isResendingCode = false;
   };
 
   private handlePhoneInput = (event: Event) => {
@@ -193,7 +195,7 @@ export class MiClaroUserValidationCallback {
         const delay = this.mockDelay || 2000;
         data = await MockService.mockValidateOtpCode(this.phoneNumber, this.callbackUrl, otpCode, delay);
 
-        window.open(data.urlCallback, '_blank');
+        window.open(data.urlCallback, '_self');
         console.log('Mock OTP Validation Response:', data);
       } else {
         // Use real API
@@ -204,7 +206,7 @@ export class MiClaroUserValidationCallback {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            urlCallback: this.callbackUrlAfterInitialInteraction,
+            urlCallback: this.callbackUrlAfterInitialInteraction + '?',
             Subscriber: this.phoneNumber,
             code: otpCode
           }),
@@ -237,7 +239,7 @@ export class MiClaroUserValidationCallback {
           finalCallbackUrl.searchParams.set('account', account);
         }
 
-        window.open(finalCallbackUrl.toString(), '_blank');
+        window.open(finalCallbackUrl.toString(), '_self');
       }
 
       // Check if the API returned an error
@@ -250,6 +252,15 @@ export class MiClaroUserValidationCallback {
       // Success - extract token from urlCallback and emit success
       const token = this.extractTokenFromUrl(data.urlCallback);
       this.showOtpModal = false;
+
+      // Clean up state after successful validation
+      this.otpValues = ['', '', '', '', '', ''];
+      this.phoneNumber = '';
+      this.phoneLastDigits = '';
+      this.callbackUrlAfterInitialInteraction = '';
+      this.errorMessage = '';
+      this.successMessage = '';
+
       this.validationComplete.emit({
         success: true,
         token: token || data.urlCallback
@@ -268,6 +279,15 @@ export class MiClaroUserValidationCallback {
     this.showOtpModal = false;
     this.otpValues = ['', '', '', '', '', ''];
     this.phoneNumber = '';
+    this.phoneLastDigits = '';
+    this.callbackUrlAfterInitialInteraction = '';
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.isLoading = false;
+    this.isValidatingOtp = false;
+    this.isResendingCode = false;
+    this.showErrorModal = false;
+    this.errorModalMessage = '';
   };
 
   private handleResendCode = async () => {
@@ -286,7 +306,7 @@ export class MiClaroUserValidationCallback {
       } else {
         // Use real API
         const config = getEnvironmentConfig(this.environment);
-        const response = await fetch(`${config.baseUrl}/api/Otp/GetValidationCodeCallBack`, {
+        const response = await fetch(`${config.baseUrl}/api/auth/GetValidationCodeCallBack`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
